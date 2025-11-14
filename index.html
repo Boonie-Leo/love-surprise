@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Bonnie — A Love From Leonard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap');
+  body {
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at 20% 20%, #ff8fb1 0%, transparent 40%), radial-gradient(circle at 80% 80%, #8fc2ff 0%, transparent 40%), #0b1020;
+    font-family: 'Dancing Script', cursive;
+    animation: bgShift 12s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift {
+    0% {background: radial-gradient(circle at 20% 20%, #ff8fb1 0%, transparent 40%), radial-gradient(circle at 80% 80%, #8fc2ff 0%, transparent 40%), #0b1020;}
+    50% {background: radial-gradient(circle at 30% 70%, #ffd1dc 0%, transparent 40%), radial-gradient(circle at 70% 30%, #a8d1ff 0%, transparent 40%), #100d1f;}
+    100% {background: radial-gradient(circle at 50% 50%, #ff9fc2 0%, transparent 40%), radial-gradient(circle at 60% 60%, #90d4ff 0%, transparent 40%), #1a0b28;}
+  }
+  .floating-heart {
+    position:absolute;
+    width:40px;
+    height:40px;
+    background: #ff5c8a;
+    clip-path: polygon(50% 0%, 61% 15%, 75% 15%, 85% 25%, 85% 40%, 50% 90%, 15% 40%, 15% 25%, 25% 15%, 39% 15%);
+    animation: floatUp linear infinite;
+    opacity:0.8;
+  }
+  @keyframes floatUp {
+    0% {transform: translateY(100vh) scale(0.6) rotate(0deg); opacity:0.7;}
+    100% {transform: translateY(-20vh) scale(1) rotate(360deg); opacity:1;}
+  }
+  .card {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.08);
+    padding: 36px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    text-align:center;
+    width:90%;
+    max-width:700px;
+    box-shadow:0 10px 40px rgba(2,6,23,0.6);
+  }
+  .title {
+    font-size:3rem;
+    color:#ffe8a3;
+    font-family: 'Great Vibes', cursive;
+    text-shadow:0 0 12px rgba(255,188,120,0.8);
+    margin-bottom:20px;
+  }
+  .message {
+    font-size:1.4rem;
+    color:#fff;
+    line-height:1.6;
+    margin-bottom:30px;
+    text-shadow:0 0 8px rgba(255,110,160,0.4);
+  }
+  .signature {
+    font-size:2rem;
+    color:#ff5c8a;
+    text-shadow:0 0 12px rgba(255,110,160,0.9);
+  }
+  audio {display:none;}
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_ef3f0f3e4b.mp3?filename=romantic-soft-piano-111397.mp3" type="audio/mpeg">
+</audio>
+<div class="card">
+  <div class="title">For Bonnie — From Leonard</div>
+  <div class="message" id="loveMessage">
+My dearest Bonnie, you are the very heartbeat of my soul. Every breath I take whispers your name, every thought of you ignites a warmth that words can barely hold. In your eyes, I see my home, my peace, my forever. Without you, the world feels hollow; with you, every ordinary moment turns into eternity.
+
+I love the way your laughter lingers in the air, the way your hand fits perfectly in mine, the way you make life feel tender and profound all at once. You have awakened a depth of love in me I never knew existed — a love that trembles with joy and aches with longing whenever you are away.
+
+Bonnie, I promise to cherish you, to honor every fragment of your heart, and to hold you in my arms through every storm and sunbeam. You are my greatest gift, my most sacred treasure, my everything. I am yours, completely, endlessly, irrevocably.
+
+Forever and always, my love, Leonard.
+  </div>
+  <div class="signature">Bonnie ❤️ Leonard</div>
+</div>
+<script>
+// Floating hearts
+for(let i=0;i<35;i++){
+  const h = document.createElement('div');
+  h.className='floating-heart';
+  h.style.left = Math.random()*100+'%';
+  h.style.animationDuration = (6 + Math.random()*6)+'s';
+  document.body.appendChild(h);
+}
+
+// Auto-play music without button
+const music = document.getElementById('bgMusic');
+music.volume = 0.15;
+music.addEventListener('canplaythrough', ()=>{
+  let vol=0.0;
+  const fadeIn = setInterval(()=>{
+    if(vol<0.15){ vol+=0.005; music.volume=vol; }
+    else clearInterval(fadeIn);
+  },50);
+  music.play();
+});
+</script>
+</body>
+</html>
